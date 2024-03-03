@@ -1,0 +1,15 @@
+# run a hardhat node
+
+npx hardhat node
+
+
+===============
+1) versioning in different stages
+2) obejctive and outputs
+3) backgrounds
+4) relevant latest papers
+
+
+*novelty 
+*volume
+
