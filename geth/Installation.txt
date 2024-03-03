@@ -1,0 +1,63 @@
+GasLimit: 4700000
+
+miner.setEtherbase(eth.accounts[0])
+
+geth --datadir ethereum-data init genesis.json
+
+
+geth attach http://localhost:8545
+
+web3.eth.sendTransaction({to:"0xbf1acCF3249071165C475b2051Bf97A5cAb4DD61", from: web3.personal.listAccounts[0], value:web3.toWei("10000", "ether"),  gas: '100000' })
+
+admin.addPeer("enode://a95be0a2934f34c551ec4067ccad521f75a7dac0cec33babbb02a8a4228928ffc5494e9a1b8cce937557c5e224b9aaa1fc4fa09559675208d20ad256e026d95e@172.20.20.22:30301?discport=0")
+
+
+clique.propose("0x6e7a1229cebe40950ff45c31d6d07feb42f2480d", true)
+
+web3.eth.getBalance("0xbf1acCF3249071165C475b2051Bf97A5cAb4DD61")
+web3.eth.getBalance(web3.personal.listAccounts[0])
+web3.personal.unlockAccount(web3.personal.listAccounts[0],"bcc@124!", 200000000)
+
+sudo firewall-cmd --zone=public --add-port=30301/tcp
+sudo firewall-cmd --zone=public --add-port=30301/udp
+ssh -N -L 8545:localhost:8545 bcuser@172.20.20.143
+
+========================================old server============================================================================================================================================================
+Running:-
+./geth --identity "logchain" --networkid 2024 --syncmode "full" --http --http.addr "172.31.20.173" --http.port 8545 --http.corsdomain "*" --datadir "ethereum-data" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+./geth --identity "bcc_blockchain" --networkid 2041 --syncmode "full" --http --http.addr "172.20.20.143" --http.port 8545 --http.corsdomain "*" --datadir "current-node" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+./geth --identity "bcc_blockchain" --networkid 2041 --syncmode "full" --http --http.addr "172.20.20.142" --http.port 8545 --http.corsdomain "*" --datadir "current-node" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+
+
+==================================================LOCAL========================================================================================================
+geth --datadir "D:\current-node" init D:\Blockchain2041\genesis.json
+
+geth --identity "bcc_blockchain" --networkid 2041 --http --http.addr "127.0.0.1" --http.port 8545 --http.corsdomain "*" --rpc.allow-unprotected-txs --datadir "D:\Blockchain2041\current-node" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+
+./geth --identity "bcc_blockchain" --networkid 2041 --syncmode "full" --snapshot=false --http --http.addr "172.20.20.143" --http.port 8545 --http.corsdomain "*" --datadir "current-node" --db.engine "leveldb" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+
+./geth --identity "bcc_blockchain" --networkid 2041 --syncmode "full"  --snapshot=false --http --http.addr "172.20.20.22" --http.port 8545 --http.corsdomain "*" --datadir "current-node" --db.engine "leveldb" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+
+==========================================================================================================================================================
+Result: networkId 2050
+
+geth --datadir "current-node" init genesis.json
+
+node 1 (172.20.20.22):
+==========
+geth --identity "bcc_blockchain" --networkid 2041  --syncmode "full" --http --http.addr "0.0.0.0" --http.vhosts "*" --http.port 8545 --http.corsdomain "*" --rpc.allow-unprotected-txs --datadir "current-node" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+admin.addPeer("enode://0f88a3b91fc381afd5d9148b50899cbd72f89154df5ff46dfdd6cecf9c639e49e35d4051d923403a064695bbe49fc862b96139d440625acb0812934613e13768@172.20.20.22:30301?discport=0")
+
+
+node 2 (172.20.20.143):
+==========
+geth --identity "bcc_blockchain" --networkid 2041   --syncmode "full" --http --http.addr "0.0.0.0" --http.vhosts "*" --http.port 8545 --http.corsdomain "*" --rpc.allow-unprotected-txs --datadir "current-node" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+
+admin.addPeer("enode://581cd24078ff22aa77907f900795b11c4f0507c187cee0bf0c8369937151b1aba527943a9a68531c8a6012000de349de65adcf3398e8b79342a28c69b2f882c2@172.20.20.143:30301?discport=0")
