@@ -7,6 +7,8 @@ import json
 from utils import *
 from web3_utils import load_web3
 
+from web3.middleware import geth_poa_middleware
+
 
 def deploy_func(w3):
     solc_ver = "0.8.10"
@@ -61,5 +63,6 @@ def test_deployment(contract):
 
 if __name__ == "__main__":
     w3 = load_web3()
+    w3.middleware_onion.inject(geth_poa_middleware, layer=0)
     contract = deploy_func(w3)
     test_deployment(contract)

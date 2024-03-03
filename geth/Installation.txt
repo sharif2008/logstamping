@@ -5,7 +5,9 @@ miner.setEtherbase(eth.accounts[0])
 geth --datadir ethereum-data init genesis.json
 
 
-geth attach http://localhost:8545
+geth attach http://172.31.20.173:8545
+
+
 
 web3.eth.sendTransaction({to:"0xbf1acCF3249071165C475b2051Bf97A5cAb4DD61", from: web3.personal.listAccounts[0], value:web3.toWei("10000", "ether"),  gas: '100000' })
 
