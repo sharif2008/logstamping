@@ -14,12 +14,12 @@ def test_contract(logger):
     print("Call with "+input_sample+", Resut: " + str(result))
 
 
-def new_transaction(logger, line):
-    hash_object = hashlib.sha256(line.encode())
+def new_transaction(contract, lines):
+    hash_object = hashlib.sha256(lines.encode())
     hex_dig = hash_object.hexdigest()
     
     print("New transaciton with data : " + hex_dig)
-    test_tx = logger.functions.set(hex_dig).transact()
+    test_tx = contract.functions.set(hex_dig).transact()
 
     # wait for transaction to be mined
     #test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
@@ -41,25 +41,29 @@ def process_queue(queue,contract):
         if(n==0):
             return;
         
-        for i in range(10):  
+        chunk=''
+        for i in range(1):  
             line=queue.get();
             print(line)
+            chunk+=line;
             #new_transaction(logger, line)
+            
+        new_transaction(contract,chunk)    
 
 big_queue = Queue()
 
 
 if __name__ == "__main__":
-    #w3 = load_web3()
-    #logger = load_contract(w3)
+    w3 = load_web3()
+    contract = load_contract(w3)
     # load_data(logger)
     
     producer = Thread(target=load_file, args=(big_queue, 'app.log'))
     producer.start()
     
-    time.sleep(5)
+    time.sleep(1)
     
-    consumer = Thread(target=process_queue, args=(big_queue,''))
+    consumer = Thread(target=process_queue, args=(big_queue,contract))
     consumer.start()
 
     producer.join()
