@@ -1,63 +1,51 @@
-from web3 import Web3
-from utils import *
-from web3_utils import *
-import hashlib
+import time
+from watchdog.observers import Observer
+from watchdog.events import FileSystemEventHandler
 from queue import Queue
-from threading import Thread
 
 
-done=False
+class MyHandler(FileSystemEventHandler):
+    def __init__(self, file):
+        self.file = file
+        self.position = file.tell()
 
-def test_contract(logger):
-    input_sample = '1234'
-    result = logger.functions.get(input_sample).call()
-    print("Call with "+input_sample+", Resut: " + str(result))
+    def on_modified(self, event):
+        # print(event.src_path)
+        # if event.src_path == self.file.name:
+        size = self.file.seek(0, 2)
+        if self.position < size:
+            self.file.seek(self.position)
+            chunk = self.file.read(size - self.position)
+            for line in chunk.splitlines():
+                # print(">>" + line)
+                big_queue.put(line)
+
+            self.position = size
 
 
-def new_transaction(logger, line):
-    hash_object = hashlib.sha256(line.encode())
-    hex_dig = hash_object.hexdigest()
-    
-    print("New transaciton with data : " + hex_dig)
-    test_tx = logger.functions.set(hex_dig).transact()
+file = open('app.log', 'r')
+handler = MyHandler(file)
 
-    # wait for transaction to be mined
-    #test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
+observer = Observer()
+observer.schedule(handler, '.', recursive=False)
+observer.start()
 
-
-def load_file(queue, path):
-    with open(path, "r") as file:
-        lines = file.readlines()
-        for line in lines:
-            #print(line)
-            queue.put(line);
-
-def process_queue(queue,contract):
-   
-    while True:
-        n = queue.qsize()  
-        if(n==0):
-            return;
-        
-        for i in range(10):  
-            line=queue.get();
-            print(line)
-            #new_transaction(logger, line)
-
+## init the queue
 big_queue = Queue()
 
 
-if __name__ == "__main__":
-    #w3 = load_web3()
-    #logger = load_contract(w3)
-    # load_data(logger)
-    
-    producer = Thread(target=load_file, args=(big_queue, 'dummy.log'))
-    producer.start()
-    
-    consumer = Thread(target=process_queue, args=(big_queue,''))
-    consumer.start()
+try:
+    counter = 0
+    while True:
+        print("Checking...")
+        if (not big_queue.empty()):
+            print('<<'+big_queue.get()) 
+            '''counter += 1
+            if (counter == 1000000000):
+                raise KeyboardInterrupt() '''
+        time.sleep(1)
 
-    producer.join()
-    consumer.join()
-   
+except KeyboardInterrupt:
+    observer.stop()
+
+observer.join()
