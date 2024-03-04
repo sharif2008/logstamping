@@ -29,7 +29,7 @@ def verify_file(contract, path):
         for line_number, line in enumerate(file, 1):
             lines.append(line)
             
-            if len(lines) >= N:
+            if len(lines) == N:
                 verified = verify_data(contract, ''.join(lines))
                 lines = []
                 
@@ -38,16 +38,17 @@ def verify_file(contract, path):
                     print(f"Line {line_number} is not verified: {line}")
                 else:
                     verified_count += 1
+                total_count += len(''.join(lines))        
+             
+        if len(lines) > 0:
+            verified = verify_data(contract, ''.join(lines))
+            if verified is False:
+                failed_count += 1
+                print(f"Line {line_number} is not verified: {line}")
+            else:
+                verified_count += 1   
                 
-            if len(lines) > 0:
-                verified = verify_data(contract, ''.join(lines))
-                if verified is False:
-                    failed_count += 1
-                    print(f"Line {line_number} is not verified: {line}")
-                else:
-                    verified_count += 1
-                
-            total_count += len(''.join(lines))    
+            
     
     return (total_count, verified_count, failed_count, total_count == verified_count)
 
