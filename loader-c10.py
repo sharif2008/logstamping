@@ -4,6 +4,7 @@ from web3_utils import *
 
 from queue import Queue
 from threading import Thread
+from constants import *
 
 
 done=False
@@ -45,6 +46,10 @@ if __name__ == "__main__":
     w3 = load_web3()
     contract = load_contract(w3)
     
+    before='before: '+ get_size(GETH_DATA_PATH), 'bytes';
+    print(before)
+    write_file(REPORT_PATH+'/c10.txt',  before)
+    
     producer = Thread(target=load_file, args=(big_queue, 'app.log'))
     producer.start()
     
@@ -55,4 +60,8 @@ if __name__ == "__main__":
 
     producer.join()
     consumer.join()
+    
+    after='after: '+ get_size(GETH_DATA_PATH), 'bytes';
+    print(before)
+    write_file(REPORT_PATH+'/c10.txt',  after)
    
