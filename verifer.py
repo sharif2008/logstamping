@@ -30,7 +30,7 @@ def verify_file(contract, path):
             lines.append(line)
             
             if len(lines) >= N:
-                verified = verify_data(contract, hex_dig)
+                verified = verify_data(contract, ''.join(lines))
                 lines = []
                 
                 if verified is False:
@@ -46,7 +46,7 @@ def verify_file(contract, path):
                 else:
                     verified_count += 1
                 
-            total_count += len(lines)    
+            total_count += len(''.join(lines))    
     
     return (total_count, verified_count, failed_count, total_count == verified_count)
 
