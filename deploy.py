@@ -27,6 +27,8 @@ def deploy_func(w3):
 
     contract = w3.eth.contract(abi=abi, bytecode=bytecode)
     print('Deploying  to ' + w3.provider.endpoint_uri)
+    
+    w3.eth.default_account = w3.eth.accounts[0]
 
     # Submit the transaction that deploys the contract
     tx_hash = contract.constructor().transact()
