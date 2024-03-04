@@ -22,7 +22,7 @@ def new_transaction(contract, lines):
     test_tx = contract.functions.set(hex_dig).transact()
 
     # wait for transaction to be mined
-    #test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
+    test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
 
 
 def load_file(queue, path):
@@ -34,7 +34,6 @@ def load_file(queue, path):
             
 
 def process_queue(queue,contract):
-    
     while True:
         #print('Reading...')
         n = queue.qsize()  
