@@ -40,6 +40,7 @@ def verify_file(contract, path):
                     verified_count += 1
                 
             if len(lines) > 0:
+                verified = verify_data(contract, ''.join(lines))
                 if verified is False:
                     failed_count += 1
                     print(f"Line {line_number} is not verified: {line}")
