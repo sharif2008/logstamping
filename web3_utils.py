@@ -1,10 +1,11 @@
 from web3 import Web3
 from utils import *
-
+from web3.middleware import geth_poa_middleware
 
 def load_web3():
     http_provider = "http://localhost:8545"
     w3 = Web3(Web3.HTTPProvider(http_provider))
+    w3.middleware_onion.inject(geth_poa_middleware, layer=0)
     return w3
 
 

@@ -1,25 +1,40 @@
 GasLimit: 4700000
 
-miner.setEtherbase(eth.accounts[0])
 
-geth --datadir ethereum-data init genesis.json
 
+=======start=====
+* create or load accounts
+
+Terminal>> geth --datadir ethereum-data init genesis.json
+
+Terminal>> ./geth --identity "logchain" --networkid 2024 --syncmode "full" --http --http.addr "0.0.0.0" --http.port 8545 --http.corsdomain "*" --datadir "ethereum-data" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
 
 geth attach http://172.31.20.173:8545
+console>> web3.personal.unlockAccount(web3.personal.listAccounts[0],"bcc@124!", 200000000)
+web3.eth.getBalance(web3.personal.listAccounts[0])
+web3.eth.getBalance("0xbf1acCF3249071165C475b2051Bf97A5cAb4DD61")
+
+**Start Miner
+miner.setEtherbase(eth.accounts[0])
+miner.start()
 
 
-
+**Test Transaction
 web3.eth.sendTransaction({to:"0xbf1acCF3249071165C475b2051Bf97A5cAb4DD61", from: web3.personal.listAccounts[0], value:web3.toWei("10000", "ether"),  gas: '100000' })
 
+
+
+** New Peer
 admin.addPeer("enode://a95be0a2934f34c551ec4067ccad521f75a7dac0cec33babbb02a8a4228928ffc5494e9a1b8cce937557c5e224b9aaa1fc4fa09559675208d20ad256e026d95e@172.20.20.22:30301?discport=0")
-
-
 clique.propose("0x6e7a1229cebe40950ff45c31d6d07feb42f2480d", true)
 
-web3.eth.getBalance("0xbf1acCF3249071165C475b2051Bf97A5cAb4DD61")
-web3.eth.getBalance(web3.personal.listAccounts[0])
-web3.personal.unlockAccount(web3.personal.listAccounts[0],"bcc@124!", 200000000)
 
+===end==
+
+
+
+
+others
 sudo firewall-cmd --zone=public --add-port=30301/tcp
 sudo firewall-cmd --zone=public --add-port=30301/udp
 ssh -N -L 8545:localhost:8545 bcuser@172.20.20.143
