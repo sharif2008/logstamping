@@ -1,6 +1,8 @@
 from web3 import Web3
 from utils import *
 from web3.middleware import geth_poa_middleware
+import hashlib
+
 
 def load_web3():
     http_provider = "http://localhost:8545"
@@ -9,6 +11,16 @@ def load_web3():
     w3.eth.default_account = w3.eth.accounts[0]
     return w3
 
+
+def new_transaction(w3,contract, lines):
+    hash_object = hashlib.sha256(lines.encode())
+    hex_dig = hash_object.hexdigest()
+    
+    print("New transaciton with data : " + hex_dig)
+    test_tx = contract.functions.set(hex_dig).transact()
+
+    # wait for transaction to be mined
+    test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
 
 def load_contract(w3):
     # load contract abi

@@ -1,7 +1,7 @@
 from web3 import Web3
 from utils import *
 from web3_utils import *
-import hashlib
+
 from queue import Queue
 from threading import Thread
 
@@ -12,17 +12,6 @@ def test_contract(logger):
     input_sample = '1234'
     result = logger.functions.get(input_sample).call()
     print("Call with "+input_sample+", Resut: " + str(result))
-
-
-def new_transaction(contract, lines):
-    hash_object = hashlib.sha256(lines.encode())
-    hex_dig = hash_object.hexdigest()
-    
-    print("New transaciton with data : " + hex_dig)
-    test_tx = contract.functions.set(hex_dig).transact()
-
-    # wait for transaction to be mined
-    test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
 
 
 def load_file(queue, path):
@@ -47,7 +36,7 @@ def process_queue(queue,contract):
             chunk+=line;
             #new_transaction(logger, line)
             
-        new_transaction(contract,chunk)    
+        new_transaction(w3, contract,chunk)    
 
 big_queue = Queue()
 
@@ -55,7 +44,6 @@ big_queue = Queue()
 if __name__ == "__main__":
     w3 = load_web3()
     contract = load_contract(w3)
-    # load_data(logger)
     
     producer = Thread(target=load_file, args=(big_queue, 'app.log'))
     producer.start()
