@@ -46,7 +46,7 @@ if __name__ == "__main__":
     w3 = load_web3()
     contract = load_contract(w3)
     
-    before='before: '+ get_size(GETH_DATA_PATH), 'bytes';
+    before='before: '+ str(get_size(GETH_DATA_PATH)), 'bytes';
     print(before)
     write_file(REPORT_PATH+'/c10.txt',  before)
     
@@ -61,7 +61,7 @@ if __name__ == "__main__":
     producer.join()
     consumer.join()
     
-    after='after: '+ get_size(GETH_DATA_PATH), 'bytes';
+    after='after: '+ str(get_size(GETH_DATA_PATH)), 'bytes';
     print(before)
     write_file(REPORT_PATH+'/c10.txt',  after)
    

@@ -5,11 +5,12 @@ import time
 import sys
 import os
 from constants import *
+import datetime
 
 def write_file(path, data):
     print('Writing to '+path)
-    with open(path, 'w') as f:
-        f.write(str(data))
+    with open(path, 'a') as f:
+        f.write(str(datetime.datetime.now())+'-'+ str(data)+'\n')
 
 
 def load_json_file(path):
