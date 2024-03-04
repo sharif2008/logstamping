@@ -24,8 +24,6 @@ def load_txt_file(path):
         data = f.read()
         return data
 
-
-
 def get_size(start_path = GETH_DATA_PATH):
     total_size = 0
     for dirpath, dirnames, filenames in os.walk(start_path):

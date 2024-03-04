@@ -8,6 +8,7 @@ from constants import *
 
 
 done=False
+chunk_size=1
 
 def test_contract(logger):
     input_sample = '1234'
@@ -31,7 +32,7 @@ def process_queue(queue,contract):
             return;
         
         chunk=''
-        for i in range(1):  
+        for i in range(chunk_size):  
             line=queue.get();
             print(line)
             chunk+=line;
@@ -46,9 +47,11 @@ if __name__ == "__main__":
     w3 = load_web3()
     contract = load_contract(w3)
     
+    report_path=REPORT_PATH+'/c_'+chunk_size+'.txt'
+    
     before='before: '+ str(get_size(GETH_DATA_PATH)), 'bytes';
     print(before)
-    write_file(REPORT_PATH+'/c10.txt',  before)
+    write_file(report_path,  before)
     
     producer = Thread(target=load_file, args=(big_queue, 'app.log'))
     producer.start()
@@ -62,6 +65,6 @@ if __name__ == "__main__":
     consumer.join()
     
     after='after: '+ str(get_size(GETH_DATA_PATH)), 'bytes';
-    print(before)
-    write_file(REPORT_PATH+'/c10.txt',  after)
+    print(after)
+    write_file(report_path,  after)
    

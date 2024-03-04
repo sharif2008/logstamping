@@ -16,22 +16,12 @@ def animate():
         time.sleep(0.1)
     sys.stdout.write('\rDone!     ')
 
-def verify_data(logger, data):
-    result = logger.functions.get(data).call()
-    # print("Call with "+data+", Resut: " + str(result))
+def verify_data(contract, data):
+    result = contract.functions.get(data).call()
     return result
 
 
-def verify_number(logger):
-    count = -100
-    while count <= 2:
-        hash_object = hashlib.sha256(str(count).encode())
-        hex_dig = hash_object.hexdigest()
-        verify_data(logger, hex_dig)
-        count += 1
-
-
-def verify_file(logger, path):
+def verify_file(contract, path):
     total_count = 0
     verified_count = 0
     failed_count = 0
@@ -42,7 +32,7 @@ def verify_file(logger, path):
             hex_dig = hash_object.hexdigest()
 
             # checking each line
-            verified = verify_data(logger, hex_dig)
+            verified = verify_data(contract, hex_dig)
             if verified is False:
                failed_count += 1
                print(f"Line {line_number} is not verified: {line}")
@@ -55,12 +45,13 @@ def verify_file(logger, path):
 
 if __name__ == "__main__":
     w3 = load_web3()
-    logger = load_contract(w3)
+    contract = load_contract(w3)
     t = threading.Thread(target=animate)
     t.start()
 
-    output = verify_file(logger, 'app.log')
+    output = verify_file(contract, 'app.log')
     done = True
+    
     # printing results
     print("\r=======output========")
     print(f"total Lines={output[0]}")
