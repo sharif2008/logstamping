@@ -17,12 +17,10 @@ def test_contract(logger):
 
 
 def load_file(queue, path):
-    with open(path, "r") as file:
-        lines = file.readlines()
-        for line in lines:
+    with open(path) as infile:
+        for line in infile:
             #print(line)
             queue.put(line);
-            
 
 def process_queue(queue,contract):
     while True:
@@ -34,9 +32,8 @@ def process_queue(queue,contract):
         chunk=''
         for i in range(chunk_size):  
             line=queue.get();
-            print(line)
+            #print(line)
             chunk+=line;
-            #new_transaction(logger, line)
             
         new_transaction(w3, contract,chunk)    
 
@@ -45,7 +42,7 @@ big_queue = Queue()
 
 if __name__ == "__main__":
     w3 = load_web3()
-    contract = load_contract(w3)
+    contract =load_contract(w3)
     
     report_path=REPORT_PATH+'/c_'+str(chunk_size)+'.txt'
     

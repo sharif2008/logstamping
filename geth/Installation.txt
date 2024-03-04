@@ -1,18 +1,19 @@
 GasLimit: 4700000
 
-
+web3.personal.importRawKey("c5c2f1b5bd84e8cc746fc0be790ae3a61c9cf530","123456")
 
 =======start=====
 * create or load accounts
 
 Terminal>> geth --datadir ethereum-data init genesis.json
 
-Terminal>> ./geth --identity "logchain" --networkid 2024 --syncmode "full" --http --http.addr "0.0.0.0" --http.port 8545 --http.corsdomain "*" --datadir "ethereum-data" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
+Terminal>> geth --identity "logchain" --networkid 2024 --syncmode "full" --http --http.addr "0.0.0.0" --http.port 8545 --http.corsdomain "*" --datadir "ethereum-data" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
 
 geth attach http://172.31.20.173:8545
-console>> web3.personal.unlockAccount(web3.personal.listAccounts[0],"bcc@124!", 200000000)
+console>>
+web3.personal.unlockAccount(web3.personal.listAccounts[0],"bcc@124!", 200000000)
 web3.eth.getBalance(web3.personal.listAccounts[0])
-web3.eth.getBalance("0xbf1acCF3249071165C475b2051Bf97A5cAb4DD61")
+web3.eth.getBalance("c5c2f1b5bd84e8cc746fc0be790ae3a61c9cf530")
 
 **Start Miner
 miner.setEtherbase(eth.accounts[0])
