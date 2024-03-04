@@ -5,7 +5,7 @@ from web3_utils import *
 import hashlib
 
 done = False
-
+N=1
 
 def animate():
     for c in itertools.cycle(['|', '/', '-', '\\']):
@@ -16,9 +16,7 @@ def animate():
         time.sleep(0.1)
     sys.stdout.write('\rDone!     ')
 
-def verify_data(contract, data):
-    result = contract.functions.get(data).call()
-    return result
+
 
 
 def verify_file(contract, path):
@@ -27,18 +25,29 @@ def verify_file(contract, path):
     failed_count = 0
 
     with open(path, "r") as file:
+        lines = []
         for line_number, line in enumerate(file, 1):
-            hash_object = hashlib.sha256(line.encode())
-            hex_dig = hash_object.hexdigest()
-
-            # checking each line
-            verified = verify_data(contract, hex_dig)
-            if verified is False:
-               failed_count += 1
-               print(f"Line {line_number} is not verified: {line}")
-            else:
-                verified_count += 1
-            total_count += 1
+            lines.append(line)
+            
+            if len(lines) >= N:
+                verified = verify_data(contract, hex_dig)
+                lines = []
+                
+                if verified is False:
+                    failed_count += 1
+                    print(f"Line {line_number} is not verified: {line}")
+                else:
+                    verified_count += 1
+                
+            if len(lines) > 0:
+                if verified is False:
+                    failed_count += 1
+                    print(f"Line {line_number} is not verified: {line}")
+                else:
+                    verified_count += 1
+                
+            total_count += len(lines)    
+    
     return (total_count, verified_count, failed_count, total_count == verified_count)
 
 

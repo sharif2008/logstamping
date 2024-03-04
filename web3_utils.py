@@ -21,6 +21,13 @@ def new_transaction(w3,contract, lines):
 
     # wait for transaction to be mined
     test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
+    
+def verify_data(contract, lines):
+    hash_object = hashlib.sha256(lines.encode())
+    hex_dig = hash_object.hexdigest()
+    result = contract.functions.get(hex_dig).call()
+    return result
+
 
 def load_contract(w3):
     # load contract abi
