@@ -47,7 +47,7 @@ if __name__ == "__main__":
     w3 = load_web3()
     contract = load_contract(w3)
     
-    report_path=REPORT_PATH+'/c_'+chunk_size+'.txt'
+    report_path=REPORT_PATH+'/c_'+str(chunk_size)+'.txt'
     
     before='before: '+ str(get_size(GETH_DATA_PATH)), 'bytes';
     print(before)

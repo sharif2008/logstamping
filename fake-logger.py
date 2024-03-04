@@ -6,7 +6,7 @@ from utils import *
 fake = Faker()
 done=False
 
-logging.basicConfig(filename='app.log', filemode='w',
+logging.basicConfig(filename='fake.log', filemode='w',
                     format='%(asctime)s - %(levelname)s - %(message)s', level=logging.DEBUG)
 
 def animate():
