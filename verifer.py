@@ -5,7 +5,7 @@ from web3_utils import *
 import hashlib
 
 done = False
-N=1
+N=2
 
 def animate():
     for c in itertools.cycle(['|', '/', '-', '\\']):
