@@ -18,24 +18,33 @@ def test_contract(logger):
 
 def load_file(queue, path):
     with open(path) as infile:
+        line_count=0
         for line in infile:
             #print(line)
             queue.put(line);
+            line_count+=1
+            
+        print('Total line read: '+str(line_count))    
 
 def process_queue(queue,contract):
+    line_count=0
     while True:
         #print('Reading...')
         n = queue.qsize()  
         if(n==0):
+            print('Total line processed: '+str(line_count))  
+            print('Queue is empty')
             return;
         
-        chunk=''
+        lines=''
         for i in range(chunk_size):  
             line=queue.get();
-            #print(line)
-            chunk+=line;
+            #print(lines)
+            lines+=line;
+            line_count+=1
             
-        new_transaction(w3, contract,chunk)    
+        new_transaction(w3, contract,lines)
+            
 
 big_queue = Queue()
 
@@ -50,7 +59,7 @@ if __name__ == "__main__":
     print(before)
     
     write_file(report_path,  before)
-    write_file(report_path,'chunk size'+ str(chunk_size))
+    write_file(report_path,'chunk size: '+ str(chunk_size))
     
     producer = Thread(target=load_file, args=(big_queue, 'app.log'))
     producer.start()
