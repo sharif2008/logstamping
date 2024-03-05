@@ -42,7 +42,7 @@ def verify_data(contract, lines):
     hash_object = hashlib.sha256(lines.encode())
     hex_dig = hash_object.hexdigest()
       
-    result = contract.functions.get(hex_dig).transact()
+    result = contract.functions.get(hex_dig).call()
     return result
 
 

@@ -26,27 +26,39 @@ def verify_file(contract, path):
 
     with open(path, "r") as file:
         lines = []
-        for line_number, line in enumerate(file, 1):
-            lines.append(line)
-            
-            if len(lines) == N:
-                verified = verify_data(contract, ''.join(lines))
-                lines = []
+        chunk_index=0
+        with open(path) as infile:
+            for line in infile:
+                lines.append(line)
                 
-                if verified is False:
-                    failed_count += 1
-                    print(f"Line {line_number} is not verified: {line}")
-                else:
-                    verified_count += 1
-                total_count += len(''.join(lines))        
+                if len(lines) == N:
+                    verified = verify_data(contract, ''.join(lines))
+                    print(verified)
+                    
+                    if verified :
+                         verified_count += 1
+                    else:
+                        failed_count += 1
+                        print(f"Chunk -{chunk_index} is not verified: {lines}")
+                        
+                    lines = []    
+                    total_count += N
+                    chunk_index+=1
+                    
+                    
              
         if len(lines) > 0:
             verified = verify_data(contract, ''.join(lines))
+            total_count += len(lines)
             if verified is False:
-                failed_count += 1
-                print(f"Line {line_number} is not verified: {line}")
-            else:
                 verified_count += 1   
+            else:
+                failed_count += 1
+                print(f"Chunk -{chunk_index} is not verified: {lines}")
+                
+            lines = []    
+            total_count += N
+            chunk_index+=1    
                 
             
     
@@ -65,6 +77,8 @@ if __name__ == "__main__":
     
     # printing results
     print("\r=======output========")
+    print(f"Chunk Size={N}")
+    
     print(f"total Lines={output[0]}")
     print(f"verified lines={output[1]}")
     print(f"failed lines={output[2]}")
