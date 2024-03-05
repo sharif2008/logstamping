@@ -1,5 +1,0 @@
-<<<<<<< HEAD
-0x10e31298911F41cF3DcB3fd090Ed9bAaad55aD02
-=======
-0x5FbDB2315678afecb367f032d93F642f64180aa3
->>>>>>> 15199ec (done)
