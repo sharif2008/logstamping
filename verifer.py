@@ -57,8 +57,8 @@ def verify_file(contract, path):
 if __name__ == "__main__":
     w3 = load_web3()
     contract = load_contract(w3)
-    t = threading.Thread(target=animate)
-    t.start()
+    #t = threading.Thread(target=animate)
+    #t.start()
 
     output = verify_file(contract, 'app.log')
     done = True
@@ -68,6 +68,7 @@ if __name__ == "__main__":
     print(f"total Lines={output[0]}")
     print(f"verified lines={output[1]}")
     print(f"failed lines={output[2]}")
+    
     if output[3] is False:
         print(f"=======Log file is modified========")
     else:

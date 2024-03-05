@@ -23,7 +23,7 @@ def deploy_func(w3):
     abi = contract_interface['abi']
     # print(abi)
     # print(bytecode)
-    write_file('build/abi.txt', json.dumps(abi))
+    write_plain('build/abi.txt', json.dumps(abi))
 
     contract = w3.eth.contract(abi=abi, bytecode=bytecode)
     print('Deploying  to ' + w3.provider.endpoint_uri)
@@ -40,7 +40,7 @@ def deploy_func(w3):
 
     # print contract address
     print('Deployed contract address: ' + tx_receipt.contractAddress)
-    write_file('build/address.txt', tx_receipt.contractAddress)
+    write_plain('build/address.txt', tx_receipt.contractAddress)
 
     contract = w3.eth.contract(
         address=tx_receipt.contractAddress,

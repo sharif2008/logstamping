@@ -7,11 +7,19 @@ import os
 from constants import *
 import datetime
 
-def write_file(path, data):
+def write_file(path, data, time=True):
     print('Writing to '+path)
     with open(path, 'a') as f:
-        f.write(str(datetime.datetime.now())+'-'+ str(data)+'\n')
+        if time:
+            f.write(str(datetime.datetime.now())+'-'+ str(data)+'\n')
+        else:
+            f.write(str(data)+'\n')
+            
 
+def write_plain(path, data, time=False):
+    print('Writing to '+path)
+    with open(path, 'w') as f:
+            f.write(str(data))            
 
 def load_json_file(path):
     with open(path) as f:

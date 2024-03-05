@@ -43,12 +43,14 @@ big_queue = Queue()
 if __name__ == "__main__":
     w3 = load_web3()
     contract =load_contract(w3)
-    
+   
     report_path=REPORT_PATH+'/c_'+str(chunk_size)+'.txt'
     
     before='before: '+ str(get_size(GETH_DATA_PATH)), 'bytes';
     print(before)
+    
     write_file(report_path,  before)
+    write_file(report_path,'chunk size'+ str(chunk_size))
     
     producer = Thread(target=load_file, args=(big_queue, 'app.log'))
     producer.start()
