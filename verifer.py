@@ -5,7 +5,7 @@ from web3_utils import *
 import hashlib
 
 done = False
-N=10
+N=20
 
 def animate():
     for c in itertools.cycle(['|', '/', '-', '\\']):
@@ -72,7 +72,7 @@ if __name__ == "__main__":
     #t = threading.Thread(target=animate)
     #t.start()
 
-    output = verify_file(contract, 'app.log')
+    output = verify_file(contract, 'modified-20.txt')
     done = True
     
     # printing results
