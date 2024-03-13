@@ -45,7 +45,7 @@ def process_queue(queue,contract):
         lines=''
         for i in range(chunk_size):  
             line=queue.get();
-            print(line)
+            #print(line)
             lines+=line;
             line_count+=1
             
