@@ -11,6 +11,21 @@ def load_web3():
     w3.eth.default_account = w3.eth.accounts[0]
     return w3
 
+def raw_contract(w3, abi_path, address_path):
+    # load contract abi
+    abi_data = load_txt_file(abi_path)
+    #print(abi_data)
+    # load contract bytecode
+    contract_address = load_txt_file(address_path)
+    print('contract addres : ' + contract_address)
+    #address = bytes.fromhex(contract_address)
+
+    contract = w3.eth.contract(
+        address=contract_address,
+        abi=abi_data
+    )
+    return contract
+
 def load_contract(w3):
     # load contract abi
     abi_data = load_txt_file('build/abi.txt')
