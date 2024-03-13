@@ -52,6 +52,18 @@ def new_transaction(w3,contract, lines):
     # wait for transaction to be mined
     test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
     return test_receipt
+
+def raw_transaction(w3, contract, lines):
+    hash_object = hashlib.sha256(lines.encode())
+    hex_dig = hash_object.hexdigest()
+    
+    print("New transaciton with data : " + hex_dig)
+    test_tx = contract.functions.set(hex_dig, lines).transact()
+
+    #time.sleep()
+    # wait for transaction to be mined
+    test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
+    return test_receipt
     
 def verify_data(contract, lines):
     

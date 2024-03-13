@@ -8,7 +8,7 @@ from threading import Thread
 import sys
 sys.path.append('../')
 from utils import  write_file, get_size
-from web3_utils import load_web3, raw_contract
+from web3_utils import load_web3, raw_contract, raw_transaction
 from constants import *
 
 
@@ -49,7 +49,7 @@ def process_queue(queue,contract):
             lines+=line;
             line_count+=1
             
-        #new_transaction(w3, contract,lines)
+        raw_transaction(w3, contract,lines)
             
 
 big_queue = Queue()

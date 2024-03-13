@@ -17,8 +17,6 @@ def animate():
     sys.stdout.write('\rDone!     ')
 
 
-
-
 def verify_file(contract, path):
     total_count = 0
     verified_count = 0
