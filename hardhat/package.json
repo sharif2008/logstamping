@@ -1,5 +1,8 @@
 {
   "devDependencies": {
     "hardhat": "^2.19.4"
+  },
+  "dependencies": {
+    "web3": "^4.7.0"
   }
 }
