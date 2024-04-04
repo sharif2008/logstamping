@@ -48,7 +48,7 @@ def new_transaction(w3,contract, lines):
     print("New transaciton with data : " + hex_dig)
     test_tx = contract.functions.set(hex_dig).transact()
 
-    time.sleep(2)
+    time.sleep(1)
     # wait for transaction to be mined
     test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
     return test_receipt
@@ -60,7 +60,7 @@ def raw_transaction(w3, contract, lines):
     print("New transaciton with data : " + hex_dig)
     test_tx = contract.functions.set(hex_dig, lines).transact()
 
-    #time.sleep()
+    #time.sleep(1)
     # wait for transaction to be mined
     test_receipt = w3.eth.wait_for_transaction_receipt(test_tx)
     return test_receipt
