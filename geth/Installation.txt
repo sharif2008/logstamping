@@ -9,7 +9,7 @@ Terminal>> geth --datadir ethereum-data init genesis.json
 
 Terminal>> geth --identity "logchain" --networkid 2024 --syncmode "full" --http --http.addr "0.0.0.0" --http.port 8545 --http.corsdomain "*" --datadir "ethereum-data" --port 30301 --ipcdisable --nodiscover --http.api "eth,net,web3,personal,miner,admin,txpool, clique, debug" --allow-insecure-unlock
 
-geth attach http://172.31.20.173:8545
+geth attach http://localhost:8545
 console>>
 web3.personal.unlockAccount(web3.personal.listAccounts[0],"bcc@124!", 200000000)
 web3.eth.getBalance(web3.personal.listAccounts[0])

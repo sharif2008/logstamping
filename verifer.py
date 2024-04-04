@@ -70,7 +70,7 @@ if __name__ == "__main__":
     #t = threading.Thread(target=animate)
     #t.start()
 
-    output = verify_file(contract, 'modified-5.txt')
+    output = verify_file(contract, 'app.log')
     done = True
     
     # printing results

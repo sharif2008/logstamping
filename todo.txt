@@ -1,14 +1,28 @@
 # run a hardhat node
 
-npx hardhat node
+>> npx hardhat node
 
+# run geth node at /date/ethereum
+* using genesis.json
+** set datadir carefully 
+* start geth using nohup
+* unlock miner account & start minining & test transaction
+
+# build contract using solc(node) - cp abi to build abi, addess.txt
+
+# run python load-js.py to check contract deployment
+
+# convert checkum addres of address.txt then run any loader 
+* check log file path
+* check geth data storage
+
+# move any log file to datasource for backup
 
 ===============
 1) versioning in different stages
 2) obejctive and outputs
 3) backgrounds
 4) relevant latest papers
-
 
 *novelty 
 *volume

@@ -53,7 +53,7 @@ web3.eth.getAccounts().then((accounts) => {
     console.log("Default Account:", mainAccount);
     contract
         .deploy({ data: bytecode })
-        .send({ from: mainAccount, gas: 470000 })
+        .send({ from: mainAccount, gas: 470000, gasPrice:1000000000  })
         .on("receipt", (receipt) => {
             // Contract Address will be returned here
             console.log("Contract Address:", receipt.contractAddress);
@@ -62,7 +62,7 @@ web3.eth.getAccounts().then((accounts) => {
         })
         .then((initialContract) => {
             initialContract.methods.set('1234').call((err, data) => {
-                console.log("Initial Data:", data);
+               console.log("Initial Data:", data);
             });
         });
 });
