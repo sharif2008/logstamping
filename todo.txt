@@ -18,6 +18,7 @@
 
 # move any log file to datasource for backup
 
+
 ===============
 1) versioning in different stages
 2) obejctive and outputs
@@ -27,3 +28,6 @@
 *novelty 
 *volume
 
+
+====
+calcualte lines: sum(1 for i in open(file_path, 'rb'))

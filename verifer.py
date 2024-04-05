@@ -5,7 +5,7 @@ from web3_utils import *
 import hashlib
 
 done = False
-N=5
+N=20
 
 def animate():
     for c in itertools.cycle(['|', '/', '-', '\\']):
@@ -60,7 +60,7 @@ def verify_file(contract, path):
                 
             
     
-    return (total_count, verified_count, failed_count, total_count == verified_count)
+    return (total_count, verified_count, failed_count, total_count == verified_count *N )
 
 
 
@@ -77,11 +77,11 @@ if __name__ == "__main__":
     print("\r=======output========")
     print(f"Chunk Size={N}")
     
-    print(f"total Lines={output[0]}")
-    print(f"verified lines={output[1]}")
-    print(f"failed lines={output[2]}")
+    print(f"Total Lines={output[0]}")
+    print(f"Verified Chunk={output[1]}")
+    print(f"Failed Chunk={output[2]}")
     
-    if output[3] is False:
-        print(f"=======Log file is modified========")
-    else:
+    if output[3] :
         print(f"=======Log file is unchanged========")
+    else:
+        print(f"=======Log file is modified========")

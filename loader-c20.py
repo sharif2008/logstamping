@@ -44,7 +44,7 @@ def process_queue(queue,contract):
             line_count+=1
             
         new_transaction(w3, contract,lines)
-            
+        print ('Line processed:'+ str(line_count))    
 
 big_queue = Queue()
 
@@ -61,7 +61,7 @@ if __name__ == "__main__":
     write_file(report_path,  before)
     write_file(report_path,'chunk size: '+ str(chunk_size))
     
-    producer = Thread(target=load_file, args=(big_queue, 'app.log'))
+    producer = Thread(target=load_file, args=(big_queue, 'temp.log'))
     producer.start()
     
     time.sleep(1)

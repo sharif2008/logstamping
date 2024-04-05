@@ -43,5 +43,8 @@ def get_size(start_path = GETH_DATA_PATH):
 
     return total_size
 
+def print_str(str_data):
+    print(str(datetime.datetime.now())+'-'+ str(str_data)+'\n')    
 
-
+def get_file_size(path):
+    return  sum(1 for i in open(path, 'rb'));
