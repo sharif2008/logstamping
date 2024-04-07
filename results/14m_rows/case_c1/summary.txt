@@ -1,0 +1,22 @@
+
+2024-04-07 14:47:25.358694-('before: 4873564670', 'bytes')
+2024-04-07 14:47:25.358767-chunk size: 1
+
+
+First block time
+----------------
+INFO [04-07|14:47:26.445] Submitted transaction                    hash=0x7daa28c3cdd164784b734507ebe573f0c7d61b7381a2c2c5fd65e489b52a1409 from=0xC5C2f1B5bD84E8cC746fC0be790AE3a61C9Cf530 nonce=4,896,877 recipient=0x430032A7d26B521f0173464017305c85e9eb6FA0 value=0
+INFO [04-07|14:47:26.460] Commit new sealing work                  number=4,896,878 sealhash=e51305..e58a54 txs=1 gas=44363   fees=4.4363e-05  elapsed=14.388ms
+INFO [04-07|14:47:26.476] Successfully sealed new block            number=4,896,878 sealhash=e51305..e58a54 hash=de47d0..ca5120 elapsed=15.939ms
+
+
+
+Last block time
+---------------
+
+
+start time: 2024-04-07 14:47:25.
+end time: ####
+
+before storage size: 4873564670 bytes or 4873.64659 MB
+after storage size : ### bytes or ###
