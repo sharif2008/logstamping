@@ -5,7 +5,7 @@ from web3_utils import *
 import hashlib
 
 done = False
-N=5
+N=20
 NEXT_SIZE=10000
 
 def animate():
@@ -51,7 +51,7 @@ def verify_file(contract, path):
          
     if len(lines) > 0:
         verified = verify_data(contract, ''.join(lines))
-        total_count += len(lines)
+        
         if verified:
             verified_count += 1   
         else:
@@ -59,12 +59,12 @@ def verify_file(contract, path):
             print(f"Chunk -{chunk_index} is not verified: {lines}")
             
         lines = []    
-        total_count += N
+        total_count += len(lines)
         chunk_index+=1    
                 
     print_str('End of verification')        
     
-    return (total_count, verified_count, failed_count, total_count== verified_count*N)
+    return (total_count, verified_count, failed_count, failed_count==0 )
 
 
 
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     #t = threading.Thread(target=animate)
     #t.start()
 
-    output = verify_file(contract, 'app.log')
+    output = verify_file(contract, 'temp.log')
     done = True
     
     # printing results

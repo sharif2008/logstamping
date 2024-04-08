@@ -51,7 +51,7 @@ def verify_file(contract, path):
          
     if len(lines) > 0:
         verified = verify_data(contract, ''.join(lines))
-        total_count += len(lines)
+       
         if verified:
             verified_count += 1   
         else:
@@ -59,12 +59,12 @@ def verify_file(contract, path):
             print(f"Chunk -{chunk_index} is not verified: {lines}")
             
         lines = []    
-        total_count += N
+        total_count += len(lines)
         chunk_index+=1    
                 
     print_str('End of verification')        
     
-    return (total_count, verified_count, failed_count, total_count== verified_count*N)
+    return (total_count, verified_count, failed_count, failed_count==0 )
 
 
 
