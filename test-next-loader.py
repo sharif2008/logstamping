@@ -45,11 +45,11 @@ def process_queue(queue,contract):
         print('Reading - '+ str(TOTAL) +str(line_count))
         
         for i in range(chunk_size):
-	    try:
-            	line=queue.get(False);          
-            	line_count+=1
- 	    except:
-  		print("An exception occurred")  
+            try:
+                line=queue.get(False);          
+                line_count+=1
+            except:
+                print("An exception occurred")  
             
             
         #new_transaction(w3, contract,lines)
