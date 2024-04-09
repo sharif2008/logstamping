@@ -38,11 +38,14 @@ def process_queue(queue,contract):
             return;
         
         lines=''
-        for i in range(chunk_size):  
-            line=queue.get();
-            #print(lines)
-            lines+=line;
-            line_count+=1
+        for i in range(chunk_size):
+            try: 	  
+                line=queue.get(False);
+                #print(lines)
+                lines+=line;
+                line_count+=1
+            except:
+                print('Exception...')
             
         new_transaction(w3, contract,lines)
         
@@ -68,7 +71,7 @@ if __name__ == "__main__":
     producer = Thread(target=load_file, args=(big_queue, 'app.log'))
     producer.start()
     
-    time.sleep(1)
+    time.sleep(10)
     
     consumer = Thread(target=process_queue, args=(big_queue,contract))
     consumer.start()

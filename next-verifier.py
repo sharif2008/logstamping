@@ -5,7 +5,7 @@ from web3_utils import *
 import hashlib
 
 done = False
-N=20
+N=1
 NEXT_SIZE=10000
 
 def animate():
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     #t = threading.Thread(target=animate)
     #t.start()
 
-    output = verify_file(contract, 'temp.log')
+    output = verify_file(contract, 'app.log')
     done = True
     
     # printing results
