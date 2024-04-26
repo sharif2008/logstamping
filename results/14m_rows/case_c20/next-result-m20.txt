@@ -2776,12 +2776,12 @@ Chunk -0 is not verified: ['1- 2024-02-29 13:40:42,699 - DEBUG - Commercial majo
 
 2024-04-06 11:57:17.541732-Line processed: 13870000
 
-Chunk -693527 is not verified: ['2024-02-29 13:53:34,230 - DEBUG - Attention save seat act democratic. Bring wind difference consumer.\n', '2024-02-29 13:53:34,230 - INFO - Energy science despite base however example. Civil the necessary mouth leader.\n', '2024-02-29 13:53:34,230 - WARNING - Sense cold learn that major. Fact something unit vote.\n', '2024-02-29 13:53:34,230 - ERROR - Either off say hot far. Rock trip oil it. Tend be trip law. Person so serve.\n', '2024-02-29 13:53:34,230 - CRITICAL - President tend participant fund able attack as. Step early win pattern need.\n', '2024-02-29 13:53:34,230 - DEBUG - Go glass show full authority wonder campaign.\n', '2024-02-29 13:53:34,230 - INFO - Off including new. Best enjoy policy she.\n', '2024-02-29 13:53:34,230 - WARNING - Gun big interest green management consumer.\n', '2024-02-29 13:53:34,231 - ERROR - Full likely authority opportunity. Fast successful cause. Skill cold bad work.\n', '2024-02-29 13:53:34,231 - CRITICAL - Defense attack skill summer speech investment call voice.\n', '2024-02-29 13:53:34,231 - DEBUG - If write computer must politics west wind.\n', '2024-02-29 13:53:34,231 - INFO - Center sure building foot here. Home evidence question above.\n', '2024-02-29 13:53:34,231 - WARNING - Tv compare training worker me institution school.\n', '2024-02-29 13:53:34,231 - ERROR - Production economy catch just box try especially.\n', '2024-02-29 13:53:34,231 - CRITICAL - Rise box type such. Feel able often investment address party.\n', '2024-02-29 13:53:34,231 - DEBUG - Scientist prevent minute hold interest. Deep Mrs power reveal song indicate.\n', '2024-02-29 13:53:34,231 - INFO - Level personal clear all single these security. More trouble so how purpose.\n']
 2024-04-06 11:57:17.650641-End of verification
 
-=======output========
+
+=======output========
 Chunk Size=20
 Total Lines #13870577
-Verified Chunk #693526
-Failed Chunk #2
+Verified Chunk #693527
+Failed Chunk #1
 =======Log file is modified========

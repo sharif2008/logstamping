@@ -21,7 +21,7 @@
 
 ===============
 1) versioning in different stages
-2) obejctive and outputs
+2) objective and outputs
 3) backgrounds
 4) relevant latest papers
 

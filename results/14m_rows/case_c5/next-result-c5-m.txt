@@ -2778,12 +2778,12 @@ Chunk -5 is not verified: ['2024-02-29 13:40:42,701 - DEBUG - Own news training 
 
 2024-04-07 18:03:31.821762-Line processed: 13870000
 
-Chunk -2774111 is not verified: ['2024-02-29 13:53:34,231 - DEBUG - Scientist prevent minute hold interest. Deep Mrs power reveal song indicate.\n', '2024-02-29 13:53:34,231 - INFO - Level personal clear all single these security. More trouble so how purpose.\n']
 2024-04-07 18:03:32.374629-End of verification
 
-=======output========
+
+=======output========
 Chunk Size=5
 Total Lines #13870562
-Verified Chunk #2774108
-Failed Chunk #4
+Verified Chunk #2774109
+Failed Chunk #3
 =======Log file is modified========
