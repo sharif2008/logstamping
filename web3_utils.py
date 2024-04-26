@@ -16,12 +16,12 @@ def raw_contract(w3, abi_path, address_path):
     abi_data = load_txt_file(abi_path)
     #print(abi_data)
     # load contract bytecode
-    contract_address = load_txt_file(address_path)
-    print('contract addres : ' + contract_address)
+    address_plain = load_txt_file(address_path)
+    print('contract addres : ' + address_plain)
     #address = bytes.fromhex(contract_address)
 
     contract = w3.eth.contract(
-        address=contract_address,
+        address = Web3.to_checksum_address(address_plain),
         abi=abi_data
     )
     return contract
