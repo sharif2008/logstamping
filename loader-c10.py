@@ -9,6 +9,7 @@ from constants import *
 
 done=False
 chunk_size=10
+NEXT_SIZE=10000
 
 def test_contract(logger):
     input_sample = '1234'
@@ -44,6 +45,9 @@ def process_queue(queue,contract):
             line_count+=1
             
         new_transaction(w3, contract,lines)
+        
+        if line_count%NEXT_SIZE==0:     
+            print_str('Line processed: '+ str(line_count))    
             
 
 big_queue = Queue()

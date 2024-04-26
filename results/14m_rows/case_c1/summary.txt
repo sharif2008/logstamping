@@ -1,0 +1,28 @@
+
+2024-04-07 14:47:25.358694-('before: 10007249772', 'bytes')
+2024-04-07 14:47:25.358767-chunk size: 1
+Total line processed: 13870557
+
+2024-04-14 19:25:32.358694-('after: 24069265677', 'bytes')
+
+
+
+First block time
+----------------
+INFO [04-07|14:47:26.445] Submitted transaction                    hash=0x7daa28c3cdd164784b734507ebe573f0c7d61b7381a2c2c5fd65e489b52a1409 from=0xC5C2f1B5bD84E8cC746fC0be790AE3a61C9Cf530 nonce=4,896,877 recipient=0x430032A7d26B521f0173464017305c85e9eb6FA0 value=0
+INFO [04-07|14:47:26.460] Commit new sealing work                  number=4,896,878 sealhash=e51305..e58a54 txs=1 gas=44363   fees=4.4363e-05  elapsed=14.388ms
+INFO [04-07|14:47:26.476] Successfully sealed new block            number=4,896,878 sealhash=e51305..e58a54 hash=de47d0..ca5120 elapsed=15.939ms
+
+
+Last block time
+---------------
+INFO [04-14|19:25:58.367] Submitted transaction                    hash=0x511831a7fa3020b017d0f4cf1767f1532dbbe768bf9d23159db54b07486dbf93 from=0xC5C2f1B5bD84E8cC746fC0be790AE3a61C9Cf530 nonce=23,960,982 recipient=0x430032A7d26B521f0173464017305c85e9eb6FA0 value=0
+INFO [04-14|19:25:58.367] Commit new sealing work                  number=23,960,983 sealhash=6dbfdd..290638 txs=1 gas=44363 fees=4.4363e-05 elapsed="412.669µs"
+INFO [04-14|19:25:58.369] Successfully sealed new block            number=23,960,983 sealhash=6dbfdd..290638 hash=259529..ef645f elapsed=1.806ms
+       
+
+start time: 2024-04-07 14:47:25
+end time: 2024-04-14 19:25:32
+
+before storage size: 10007249772 bytes or 10007.249772 MB
+after storage size : 24069265677 bytes or 24069.265677 MB

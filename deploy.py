@@ -13,7 +13,7 @@ from web3.middleware import geth_poa_middleware
 def deploy_func(w3):
     solc_ver = "0.8.10"
     print('solc_ver :' + solc_ver)
-    # solcx.install_solc(version=solc_ver)
+    #solcx.install_solc(version=solc_ver)
     compiled_sol = solcx.compile_files(
         ["contracts/Logger.sol"], output_values=["abi", "bin"], solc_version=solc_ver
     )

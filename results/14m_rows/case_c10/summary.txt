@@ -1,0 +1,24 @@
+2024-04-06 04:16:43.206832-('before: 1002702499', 'bytes')
+2024-04-06 04:16:43.206884-chunk size: 10
+
+
+
+First block time
+---------------
+INFO [04-06|04:17:26.001] Commit new sealing work                  number=736,694 sealhash=ebaff8..353677 txs=1 gas=44363   fees=4.4363e-05  elapsed="256.088µs"
+INFO [04-06|04:17:26.003] Successfully sealed new block            number=736,694 sealhash=ebaff8..353677 hash=543bde..6183bb elapsed=1.384ms
+
+
+Last block time
+------------------
+INFO [04-06|11:33:43.537] Successfully sealed new block            number=2,122,766 sealhash=3448b8..660dd1 hash=07bf75..3e88d1 elapsed=1.370ms
+INFO [04-06|11:33:43.537] Commit new sealing work                  number=2,122,767 sealhash=5f1839..0299b9 txs=0 gas=0       fees=0           elapsed="336.151µs"
+
+
+Analysis
+========
+start time: 2024-04-06 04:16:43
+end time: 2024-04-06 11.33.43
+
+before storage size: 95625162029 bytes or 956.25162029 MB
+after storage size : 2209815449 bytes or 2107 MB

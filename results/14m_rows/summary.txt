@@ -1,0 +1,35 @@
+10k row size
+
+case 1:  chunk size =1
+  start time: 2024-04-07 14:47:25
+  end time: 2024-04-14 19:25:32
+  
+  before storage size: 10007249772 bytes or 10007.249772 MB
+  after storage size : 24069265677 bytes or 24069.265677 MB
+  diff: 14 GB
+  
+case 2:chunk size =5
+  start time: 04-06|14:51:37
+  end time: 04-07|06:41:10.750
+  
+  before storage size: 2209754009 bytes or 2209.754009
+  after storage size : 4873646590 bytes or 4873.64659 MB
+  diff: 2.2 GB
+	
+case 3: 	
+	chunk = 10
+  start time: 2024-04-06 04:16:43
+  end time: 2024-04-06 11.33.43
+  
+  before storage size: 95625162029 bytes or 956.25162029 MB
+  after storage size : 2209815449 bytes or 2107 MB
+  diff: 1.15 GB
+ 
+case 5:
+	raw chunk  =20
+  start time: 2024-04-05 16:05:41
+  end time: 2024-04-05 23:26:34
+  
+  before storage size: 60168971 bytes or 60 MB
+  after storage size : 1002373426 bytes or 1143 MB
+  diff: 1.1 GB
