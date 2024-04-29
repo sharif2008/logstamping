@@ -8,7 +8,7 @@ from constants import *
 
 
 done=False
-chunk_size=20
+chunk_size=10
 NEXT_SIZE=10000
 
 def test_contract(logger):
