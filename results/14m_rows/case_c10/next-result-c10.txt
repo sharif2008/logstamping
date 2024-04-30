@@ -2775,12 +2775,12 @@ contract addres : 0x430032A7d26B521f0173464017305c85e9eb6FA0
 
 2024-04-06 16:34:59.528170-Line processed: 13870000
 
-Chunk -1387055 is not verified: ['2024-02-29 13:53:34,231 - DEBUG - If write computer must politics west wind.\n', '2024-02-29 13:53:34,231 - INFO - Center sure building foot here. Home evidence question above.\n', '2024-02-29 13:53:34,231 - WARNING - Tv compare training worker me institution school.\n', '2024-02-29 13:53:34,231 - ERROR - Production economy catch just box try especially.\n', '2024-02-29 13:53:34,231 - CRITICAL - Rise box type such. Feel able often investment address party.\n', '2024-02-29 13:53:34,231 - DEBUG - Scientist prevent minute hold interest. Deep Mrs power reveal song indicate.\n', '2024-02-29 13:53:34,231 - INFO - Level personal clear all single these security. More trouble so how purpose.\n']
+
 2024-04-06 16:34:59.766435-End of verification
 
 =======output========
 Chunk Size=10
 Total Lines #13870567
-Verified Chunk #1387055
-Failed Chunk #1
+Verified Chunk #1387056
+Failed Chunk #0
 =======Log file is modified========

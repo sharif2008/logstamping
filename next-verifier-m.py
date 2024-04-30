@@ -5,7 +5,7 @@ from web3_utils import *
 import hashlib
 
 done = False
-N=1
+N=10
 NEXT_SIZE=10000
 
 def animate():
