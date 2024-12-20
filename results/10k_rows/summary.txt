@@ -1,21 +1,25 @@
 10k row size
 
-case 1:  chunk size =1
+case 1:  
+	chunk size =1
 	before: 12.6123 MB
 	after: 26.117547 MB
 
 case 2:
-chunk =10	
+	chunk =10	
 	25.950164 MB
 	27.628778 MB
-	
 	
 case 3: 	
 	chunk = 20
 	before: 27.403563
 	after : 28.195543
-	
- 
+
+case 4: 
+	chunk: 5
+	before: 28.433131
+	after: 31.567752
+
 case 5:
 	raw chunk  =1
 	before: 18.46669 MB
