@@ -1,4 +1,4 @@
-10k row size
+10m row size
 
 case 1:  chunk size =1
   start time: 2024-04-07 14:47:25
@@ -26,7 +26,7 @@ case 3:
   diff: 1.15 GB
  
 case 5:
-	raw chunk  =20
+    chunk  =20
   start time: 2024-04-05 16:05:41
   end time: 2024-04-05 23:26:34
   
