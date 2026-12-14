@@ -158,9 +158,7 @@ All outputs are kept exactly as produced.
   (N = 20, 10, 5, then 1).
 - With a Clique block period of 0, each transaction was sealed in its own block.
 
-Two unit-conversion errors in the summary files are documented, with the corrected
-values used in the paper, in [`results/CORRECTIONS.md`](results/CORRECTIONS.md).
-
+## Summary for 14M dataset
 | Chunk size N | On-chain storage | Ingestion time | Verification time |
 |---|---|---|---|
 | 1 | 14,062 MB | 172.6 h | 1,020 min |
